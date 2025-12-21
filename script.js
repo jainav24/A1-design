@@ -122,22 +122,36 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Global Event Delegation for Enquire Buttons
+    // Global Event Delegation for Enquire Buttons & Mobile Menu Close
     document.addEventListener('click', (e) => {
-        // Enquire Now Buttons
-        if (e.target.classList.contains('btn-enquire')) {
-            const card = e.target.closest('.product-card');
-            const productName = card ? card.getAttribute('data-product') : "General Enquiry";
+        // Enquire Now Buttons - using closest for robustness
+        const enquireBtn = e.target.closest('.btn-enquire');
+        if (enquireBtn) {
+            const card = enquireBtn.closest('.product-card');
+            const productName = card ? card.getAttribute('data-product') :
+                (enquireBtn.getAttribute('data-product') || "General Enquiry");
             openModal(productName);
+            return; // Stop further processing if button clicked
         }
 
         // WhatsApp Enquiry Buttons
-        if (e.target.classList.contains('btn-whatsapp-enquiry')) {
-            const card = e.target.closest('.product-card');
+        const whatsappBtn = e.target.closest('.btn-whatsapp-enquiry');
+        if (whatsappBtn) {
+            const card = whatsappBtn.closest('.product-card');
             const productName = card ? card.getAttribute('data-product') : "Selected Stone";
             const message = `Hello, I’m interested in ${productName} from A1_Design_Center. Please share details.`;
             const whatsappUrl = `https://wa.me/15551234567?text=${encodeURIComponent(message)}`;
             window.open(whatsappUrl, '_blank');
+            return;
+        }
+
+        // Close Mobile Menu if clicking outside
+        if (navLinks.classList.contains('active') &&
+            !navLinks.contains(e.target) &&
+            !hamburger.contains(e.target)) {
+            navLinks.classList.remove('active');
+            hamburger.classList.remove('toggle');
+            document.body.style.overflow = '';
         }
     });
 

@@ -128,8 +128,9 @@ h3 {
 }
 
 .btn-contact:hover {
-    background: var(--accent-color);
-    color: #000;
+    background: #fff;
+    color: #000 !important;
+    border-color: #fff;
 }
 
 /* Hamburger Menu */
@@ -566,10 +567,15 @@ h3 {
     }
 
     .btn-sm {
-        padding: 8px 10px;
-        font-size: 0.75rem;
+        padding: 12px 15px;
+        font-size: 0.8rem;
         margin: 0;
         width: 100%;
+        min-height: 44px;
+        /* Accessible touch target */
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .card-image {
@@ -1281,6 +1287,8 @@ html {
     padding: 60px 40px;
     display: flex;
     flex-direction: column;
+    max-height: 100vh;
+    overflow-y: auto;
 }
 
 .enquiry-modal.active {
